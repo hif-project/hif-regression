@@ -1,0 +1,11 @@
+{
+    "top": "constant_shift_operands",
+    "pipeline": "behavioral_roundtrip",
+    "sources": [
+        "constant_shift_operands.v"
+    ],
+    "fixtures": {
+        "testbench": "constant_shift_operands_tb.v"
+    },
+    "note": "A shift by a constant inside a larger expression: an operand of an addition and of a negation, an arm of a conditional, an element of a concatenation, a shift by a non-constant count, and two shifts in one sum. verilog2hif widens the shifted operand to the 32 bits of the count and narrows the result back; hif2verilog printed the narrowing as a part-select of the parenthesised shift, (x >>> 1)[7:0], which is not Verilog (hif-backend#108). Found by the random-vector sweep that regenerates small shift modules and simulates them. Behavioral: the failure is a syntax error in the regenerated file, and once it parses the values must still agree, which also checks that dropping the widening kept the shift logical or arithmetic as the context decides."
+}
