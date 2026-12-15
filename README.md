@@ -9,15 +9,9 @@ them — it validates them **together**: does the toolchain still build end to
 end, and does it still produce correct output across a curated HDL corpus and
 pinned external benchmark suites?
 
-```
-                     hif-regression
-                          |
-          +---------------+----------------+
-          |               |                |
-      hif-frontend    hif-backend      hif-muffin
-          \               |                /
-           +----------- hif-core ----------+
-```
+<p align="center">
+  <img src="docs/architecture.png" width="700" alt="HIF toolchain architecture: hif-regression builds and tests hif-frontend, hif-backend and hif-muffin, which all depend on hif-core">
+</p>
 
 ## What this is not
 
@@ -32,6 +26,38 @@ classified and documented here — and filed against the repository that owns it
 not silently patched.
 
 **Supported platform: Linux only.**
+
+## Requirements
+
+- Linux (only supported/tested platform)
+- git, CMake ≥ 3.20, a C++17 compiler (GCC or Clang)
+- Flex, Bison and the Poco libraries, to build the toolchain
+- Python 3 with PyYAML
+- (Optional) Icarus Verilog (`iverilog`) for the behavioral pipelines
+
+On Ubuntu/Debian:
+
+```sh
+# Option 1: required packages only
+sudo apt install git build-essential cmake flex bison libpoco-dev python3 python3-yaml
+
+# Option 2: everything, including behavioral pipelines
+sudo apt install git build-essential cmake flex bison libpoco-dev python3 python3-yaml iverilog
+```
+
+## Quick start
+
+All commands below are run from the repository root.
+
+```sh
+# clone and build the whole toolchain into .workspace/
+python3 scripts/build_toolchain.py --manifest develop --build-type Release --parallel 2
+
+# run the curated corpus
+python3 scripts/run_regression.py --manifest-label develop
+```
+
+More options in [docs/running.md](docs/running.md).
 
 ## I want to...
 
